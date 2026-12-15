@@ -1,4 +1,4 @@
-import { allowed, user, request, type User } from "./api/client";
+import { allowed, user, restoreDemoSession } from "./api/client";
 import { ElMessage } from "element-plus";
 import Account from "./pages/Account.vue";
 const Library = () => import("./pages/Library.vue");
@@ -66,15 +66,9 @@ const router = createRouter({
     { path: "/:pathMatch(.*)*", redirect: "/" },
   ],
 });
-router.beforeEach(async (to) => {
-  if (!user.value && sessionStorage.getItem("session")) {
-    try {
-      user.value = await request<User>("/me");
-    } catch {
-      ElMessage.error("无法恢复登录，请重试");
-    }
-  }
-  if (!user.value && !["/", "/login", "/register", "/help"].includes(to.path))
+restoreDemoSession();
+router.beforeEach((to) => {
+  if (!user.value && !["/login", "/register", "/help"].includes(to.path))
     return "/login";
   if (!allowed(to.path)) {
     ElMessage.warning("当前账号无法访问该页面");
@@ -84,4 +78,8 @@ router.beforeEach(async (to) => {
 router.afterEach((to) => {
   document.title = String(to.name) + " · 数知学伴";
 });
-createApp(App).use(createPinia()).use(router).mount("#app");
+const app = createApp(App).use(createPinia()).use(router);
+void router.isReady().then(() => {
+  app.mount("#app");
+  document.getElementById("preview-startup")?.remove();
+});

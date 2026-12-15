@@ -5,10 +5,23 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>数知学伴</title>
     <link rel="icon" href="./mark.svg" />
-    <script type="module" crossorigin src="/still12.15/assets/index-CJzwLPWW.js"></script>
+    <script type="module" crossorigin src="/still12.15/assets/index-DIJWy_UI.js"></script>
     <link rel="stylesheet" crossorigin href="/still12.15/assets/index-Da-_N0gn.css">
   </head>
   <body style="margin: 0">
+    <div id="preview-startup" style="max-width: 32rem; margin: 12vh auto; padding: 1.25rem; font: 16px/1.6 system-ui, sans-serif">
+      <h1>数知学伴</h1>
+      <p id="preview-status" role="status">正在加载演示页面…</p>
+      <p><a id="preview-retry" href="./?preview=reload#/login">重新加载演示页</a></p>
+      <noscript>请启用 JavaScript 后重新打开演示页。</noscript>
+    </div>
     <div id="app"></div>
+    <script>
+      window.setTimeout(function () {
+        var status = document.getElementById("preview-status");
+        if (status) status.textContent = "页面加载超时。请重新加载，或在手机或电脑的浏览器中打开此链接。";
+      }, 8000);
+      document.getElementById("preview-retry").href = "./?preview=" + Date.now() + "#/login";
+    </script>
   </body>
 </html>

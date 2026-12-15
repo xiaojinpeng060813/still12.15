@@ -27,10 +27,8 @@ async function submit() {
     if (register) {
       throw Error("静态预览版不创建真实账号，请使用页面提供的演示账号登录");
     } else {
-      const result = demoLogin(data.username, data.password);
-      sessionStorage.setItem("session", result.token);
-      user.value = result.user;
-      await router.replace("/");
+      const account = demoLogin(data.username, data.password);
+      await router.replace(account.roles.includes("admin") ? "/admin" : "/");
     }
   } catch (e) {
     error.value = (e as Error).message;
@@ -56,7 +54,7 @@ async function submit() {
         >用户名<input
           required
           pattern="[A-Za-z0-9_]{3,32}"
-          placeholder="演示账号：teacher"
+          placeholder="输入演示账号"
           v-model="username"
           autocomplete="username"
       /></label>
@@ -67,7 +65,7 @@ async function submit() {
           minlength="8"
           maxlength="128"
           :pattern="register ? '(?=.*[A-Za-z])(?=.*[0-9]).{8,128}' : undefined"
-          placeholder="演示密码：Preview123!"
+          placeholder="输入演示密码"
           v-model="password"
       /></label>
       <label v-if="register"
@@ -78,7 +76,7 @@ async function submit() {
       <button class="primary" :disabled="busy">
         {{ busy ? "提交中…" : settings ? "保存资料" : page.title }}
       </button>
-      <span v-if="!settings && !register" class="muted">预览账号：teacher　密码：Preview123!</span>
+      <span v-if="!settings && !register" class="muted">学生端 student1 / student1 · 管理端 teacher1 / teacher1</span>
       <RouterLink v-if="!settings && register" to="/login">返回登录</RouterLink>
     </div>
   </form>
