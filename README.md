@@ -11,15 +11,15 @@
 
 演示登录只是在浏览器内显示页面，不是账号安全机制。页面中的示例学生、课程、会话和研究记录都是虚构的演示内容。
 
-## 上传到新 GitHub 仓库并发布网址
+## 在 GitHub Pages 发布
 
 1. 在 GitHub 新建一个仓库，例如 `math-companion-preview`。建议设为 **Public**，老师无需登录 GitHub 即可打开 Pages 网站。
-2. 把本文件夹 `ui-preview` **里面的所有文件和文件夹**上传到新仓库根目录。上传后根目录应直接看到 `package.json`、`src`、`public` 和 `.github`；不要再多套一层 `ui-preview` 文件夹。
-3. 仓库选择 **Settings → Pages**，在 **Build and deployment → Source** 中选择 **GitHub Actions**。
-4. 打开 **Actions**，等待 `Build and deploy UI preview` 运行成功。
-5. 成功后网址是 `https://你的GitHub用户名.github.io/仓库名/`。把这个网址发给老师即可。
+2. 项目根目录中的 `index.html` 和 `assets/` 必须是已构建的网页文件（不是 `src/main.ts` 开发入口）。
+3. 仓库选择 **Settings → Pages**，在 **Build and deployment → Source** 中选择 **Deploy from a branch**，分支选择 `main`，目录选择 `/(root)`，然后保存。
+4. 等待 GitHub Pages 的 `pages build and deployment` 任务成功。
+5. 网址是 `https://你的GitHub用户名.github.io/仓库名/`，把它发给老师即可。
 
-每次向 `main` 分支更新文件，GitHub Actions 会自动重新构建和发布。第一次发布通常需要几分钟。
+每次向 `main` 根目录提交新的已构建文件，GitHub Pages 会自动重新发布。仓库中的 `dist/` 是本地构建输出参考；发布时要把 `dist/` 里的文件复制到仓库根目录。
 
 ## 本地运行预览
 
